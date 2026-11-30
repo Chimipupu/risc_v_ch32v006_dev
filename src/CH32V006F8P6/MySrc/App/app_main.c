@@ -23,10 +23,6 @@
 // 自前の74HC595ドライバ (https://github.com/Chimipupu/drv_74hc595.git)
 #include "drv_74hc595.h"
 
-#define APP_74HC595_MODE_SHIFT       1
-#define APP_74HC595_MODE_55AA        2
-#define APP_74HC595_MODE_BYTE_CNT    3
-
 #define SER_PIN    GPIO_PORT_D_4 // PD4: 74HC595 SERピン
 #define SRCLK_PIN  GPIO_PORT_D_3 // PD3: 74HC595 SRCLKピン
 #define RCLK_PIN   GPIO_PORT_D_2 // PD2: 74HC595 RCLKピン
@@ -446,7 +442,10 @@ static uint8_t _siri2para_proc(void *p_arg)
             s_siripara_out++;
             break;
 
+        case APP_74HC595_MODE_NONE:
         default:
+            // 消灯
+            drv_74hc595_write_data_byte(0x00);
             break;
     }
 

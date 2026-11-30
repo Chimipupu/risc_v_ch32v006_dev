@@ -244,14 +244,14 @@ static void _cmd_74hc595(const uint8_t *p_args)
     uint8_t *p_cmd_op;
     uint8_t reg_val = 0;
 
-    // コマンド第1引数: 「595 reg」 or 「595 sp」の"reg" or "sp"の部分
+    // コマンド第1引数: 「595 reg」 or 「595 mode」の"reg" or "mode"の部分
     if(s_cmd_buf[1][0] != '\0') {
         p_cmd_op = (uint8_t *) s_cmd_buf[1];
     }
     // エラー: 第1引数
     if((strcmp((const char *) p_cmd_op, "reg") != 0) && (strcmp((const char *) p_cmd_op, "mode") != 0)) {
         DEBUG_PRINTF( ANSI_TXT_COLOR_RED    \
-                "[ERROR] 74HC595 Ctrl Cmd Unknown Args: %s (must be reg or mode)\r\n"    \
+                "[ERROR] 74HC595 Ctrl Cmd Unknown Args: %s\r\n"    \
                 ANSI_TXT_COLOR_RESET, s_cmd_buf[1]);
         return;
     }
@@ -266,13 +266,27 @@ static void _cmd_74hc595(const uint8_t *p_args)
     }
 
     if(strcmp((const char *) p_cmd_op, "reg") == 0) {
-        DEBUG_PRINTF( ANSI_TXT_COLOR_GREEN    \
+        DEBUG_PRINTF( ANSI_TXT_COLOR_RED    \
                 "[ERROR] 74HC595 Reg Val: %d\r\n"    \
-                ANSI_TXT_COLOR_RESET, reg_val);
-        g_74hc595_app_mode = 0xFF;
+                ANSI_TXT_COLOR_RESET,
+                reg_val);
+
+        g_74hc595_app_mode = APP_74HC595_MODE_NONE;
+
         drv_74hc595_write_data_byte(reg_val);
     } else if(strcmp((const char *) p_cmd_op, "mode") == 0) {
-        g_74hc595_app_mode = reg_val;
+        if((reg_val == APP_74HC595_MODE_NONE) ||    \
+            (reg_val > APP_74HC595_MODE_BYTE_CNT))
+        {
+            g_74hc595_app_mode = APP_74HC595_MODE_NONE;
+
+            DEBUG_PRINTF( ANSI_TXT_COLOR_RED    \
+                        "[ERROR] 74HC595 Mode Invalid Val: %d!\r\n"    \
+                        ANSI_TXT_COLOR_RESET,
+                        reg_val);
+        } else {
+            g_74hc595_app_mode = reg_val;
+        }
     }
 }
 #endif // USE_74HC595

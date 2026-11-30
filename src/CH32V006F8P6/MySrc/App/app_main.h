@@ -30,6 +30,12 @@ extern volatile uint8_t g_74hc595_app_mode;
 #define APP_PROC_END      0x01 // アプリ実行終了
 #define APP_PROC_ERROR    0xFF // アプリ実行エラー
 
+// 74HC595のアプリメインモード
+#define APP_74HC595_MODE_NONE        0
+#define APP_74HC595_MODE_SHIFT       1
+#define APP_74HC595_MODE_55AA        2
+#define APP_74HC595_MODE_BYTE_CNT    3
+
 // レジスタを8/16/32bitでR/Wするマクロ
 #define REG_READ_BYTE(base, offset)           (*(volatile uint8_t  *)((base) + (offset)))
 #define REG_READ_WORD(base, offset)           (*(volatile uint16_t *)((base) + (offset)))
