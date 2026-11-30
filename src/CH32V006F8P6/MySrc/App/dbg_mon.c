@@ -240,7 +240,7 @@ static void _cmd_eeprom(const uint8_t *p_args)
 #ifdef USE_74HC595
 static void _cmd_74hc595(const uint8_t *p_args)
 {
-    uint8_t i;
+    uint8_t i = 0;
     uint8_t *p_cmd_op;
     uint8_t reg_val = 0;
 

@@ -129,8 +129,10 @@ static uint8_t _app_io_reg_proc(void *p_arg);
 static uint8_t _i2c_proc(void *p_arg);
 #endif // DEBUG_I2C_USE
 
+#if 0
 static uint8_t _battery_check_proc(void *p_arg);
 static uint8_t _state_check_proc(void *p_arg);
+#endif
 
 typedef struct {
     p_func_app_main pfunc; // 各アプリのコールバック関数ポインタ
@@ -139,15 +141,17 @@ typedef struct {
 
 // アプリメインコールバック関数テーブル
 app_main_func_tbl_t g_app_func_tbl[] = {
+#if 0
     {_battery_check_proc,  20}, // バッテリーチェック
     {_state_check_proc,    100}, // ステートチェック
+#endif
 
 #ifdef USE_APP_IO_REG
     {_app_io_reg_proc,  200}, // I/Oレジスタアプリ
 #endif
 
 #ifdef USE_74HC595
-    {_siri2para_proc,  250}, // シリアル -> パラレル変換処理
+    {_siri2para_proc,  500}, // シリアル -> パラレル変換処理
 #endif
 
 #ifdef USE_BUTTON
@@ -203,12 +207,13 @@ static void _period_proc(void)
             if(cbK_ret == APP_PROC_ERROR) {
                 DEBUG_PRINTF("\33[31m[ERROR] App Func[%d] Error!\33[0m\r\n", s_tbl_idx);
             }
+
+            // 次の関数ポインタにテーブルのidxを進める
+            if(cbK_ret == APP_PROC_END) {
+                s_tbl_idx = (s_tbl_idx + 1) % APP_FUNC_TBL_CNT;
+            }
         }
     }
-
-#if (APP_FUNC_TBL_CNT > 1)
-    s_tbl_idx = (s_tbl_idx + 1) % APP_FUNC_TBL_CNT;
-#endif
 }
 
 #ifdef DMA_TEST
@@ -444,9 +449,12 @@ static uint8_t _siri2para_proc(void *p_arg)
         default:
             break;
     }
+
+    return APP_PROC_END;
 }
 #endif
 
+#if 0
 static uint8_t _battery_check_proc(void *p_arg)
 {
     // TODO
@@ -458,6 +466,7 @@ static uint8_t _state_check_proc(void *p_arg)
     // TODO
     return APP_PROC_END;
 }
+#endif
 // -----------------------------------------------------------
 // [アプリ]
 
@@ -599,14 +608,10 @@ void app_main_init(void)
 #endif
 
     // S/Wタイマースタート
-#if (APP_FUNC_TBL_CNT > 1)
     for(uint8_t i = 0; i < APP_FUNC_TBL_CNT; i++)
     {
         soft_timer_start(g_app_func_tbl[i].interval_ms, true, &s_app_sw_timer_buf[i]);
     }
-#else
-    soft_timer_start(g_app_func_tbl[0].interval_ms, true, &s_app_sw_timer_buf[0]);
-#endif
 }
 
 /**

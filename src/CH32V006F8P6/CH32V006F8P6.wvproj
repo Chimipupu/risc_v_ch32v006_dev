@@ -26,6 +26,21 @@
 				"parentLogicPath": "",
 				"type": "file",
 				"name": "*.wvproj"
+			},
+			{
+				"parentLogicPath": "",
+				"type": "file",
+				"name": "*.7z"
+			},
+			{
+				"parentLogicPath": "",
+				"type": "file",
+				"name": "*.zip"
+			},
+			{
+				"parentLogicPath": "",
+				"type": "file",
+				"name": "*.tar"
 			}
 		],
 		"projectName": "CH32V006F8P6",
@@ -35,14 +50,15 @@
 	"buildConfig": {
 		"configurations": [
 			{
+				"parallelizationNumber": "optimal",
 				"buildArtifact": {
 					"artifact_name": "${ProjName}",
 					"artifact_extension": "elf",
 					"output_prefix": "",
 					"artifact_type": "Executable"
 				},
-				"parallelizationNumber": "optimal",
 				"stop_on_first_build_error": true,
+				"usingCacheAccelerate": false,
 				"pre_script": "",
 				"pre_script_description": "",
 				"post_script": "",
@@ -216,7 +232,9 @@
 					},
 					"miscellaneous": {
 						"picolibc": "disabled",
-						"linker_flags": [],
+						"linker_flags": [
+							"--print-memory-usage"
+						],
 						"other_objects": [],
 						"generate_map": "\"${BuildArtifactFileBaseName}.map\"",
 						"cross_reference": false,
@@ -250,7 +268,9 @@
 					},
 					"miscellaneous": {
 						"picolibc": "disabled",
-						"linker_flags": [],
+						"linker_flags": [
+							"--print-memory-usage"
+						],
 						"other_objects": [],
 						"generate_map": "\"${BuildArtifactFileBaseName}.map\"",
 						"cross_reference": false,
@@ -302,6 +322,7 @@
 				},
 				"configVariables": [],
 				"riscvTargetProcessor": {
+					"qkmcpu": "",
 					"architecture": "rv32e",
 					"multiply_extension": false,
 					"atomic_extension": false,

@@ -6,7 +6,7 @@ WCH製25円 RISC-Vマイコン CH32V006の評価F/W個人開発リポジトリ
 
 - S/W
   - IDE/SDK/コンパイラ
-    - [MounRiver Studio (MRS) V2.5.0](https://www.mounriver.com/download)🔗
+    - [MounRiver Studio  V3.1.0 (MRS3)](https://www.mounriver.com/download)🔗
   - 最適化
     - `-Os` (サイズ優先)
   - コーディング規約
@@ -72,8 +72,8 @@ WCH製25円 RISC-Vマイコン CH32V006の評価F/W個人開発リポジトリ
 
 ```shell
 Memory region         Used Size  Region Size  %age Used
-           FLASH:        5660 B        62 KB      8.92%
-             RAM:         832 B         8 KB     10.16%
+           FLASH:        6504 B        62 KB     10.24%
+             RAM:         840 B         8 KB     10.25%
 ```
 
 ## ピンアサイン
